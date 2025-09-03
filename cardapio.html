@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardápio de Pastéis</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #111;
+        color: #fff;
+      }
+
+      /* Header do evento */
+      .header-evento {
+        text-align: center;
+        padding: 20px;
+        line-height: 1.4;
+        color: #fff;
+      }
+
+      .header-evento .titulo {
+        font-size: 2rem;
+        font-weight: bold;
+      }
+
+      .header-evento .igreja {
+        font-size: 1.4rem;
+        font-weight: normal;
+        color: #f4a261;
+      }
+
+      /* Título do cardápio */
+      .titulo-cardapio {
+        text-align: center;
+        font-size: 2rem;
+        color: #f4a261;
+        font-weight: bold;
+        padding: 10px 0;
+        text-transform: uppercase;
+      }
+
+      /* Container principal */
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 20px;
+        max-width: 900px;
+        margin: 0 auto 20px auto;
+        padding: 0 20px;
+      }
+
+      .image-side {
+        width: 150px;
+        border-radius: 10px;
+        border: none;
+      }
+
+      .menu {
+        flex: 1;
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .section h2 {
+        color: #e76f51;
+        border-bottom: 2px solid #e76f51;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #1a1a1a;
+        padding: 15px 20px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        border: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+      }
+
+      li:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      }
+
+      .price {
+        font-weight: bold;
+        color: #2a9d8f;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px;
+        background: #000;
+        color: #aaa;
+        font-size: 1rem;
+      }
+
+      footer .contact {
+        margin-top: 10px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      /* Botão copiar Pix */
+      .copy-btn {
+        background: #2a9d8f;
+        border: none;
+        padding: 5px 10px;
+        margin-left: 10px;
+        border-radius: 5px;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .copy-btn:hover {
+        background: #21867a;
+      }
+
+      /* Mensagem de agradecimento */
+      .thank-you {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 1.2rem;
+        color: #f4a261;
+      }
+
+      @media (max-width: 700px) {
+        .container {
+          flex-direction: column;
+          align-items: center;
+        }
+        .image-side {
+          width: 80%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header do evento -->
+    <div class="header-evento">
+      <div class="titulo">47° Congresso dos Jovens</div>
+      <div class="igreja">AD Tres Voltas</div>
+    </div>
+
+    <!-- Título do cardápio -->
+    <div class="titulo-cardapio">Cardápio de Pastéis</div>
+
+    <!-- Container principal -->
+    <div class="container">
+      <!-- Imagem esquerda -->
+      <img class="image-side" src="cesta pastel.png" alt="Pastel" />
+
+      <!-- Cardápio -->
+      <div class="menu">
+        <div class="section">
+          <h2>Sabores</h2>
+          <ul>
+            <li>Carne <span class="price">R$ 6</span></li>
+            <li>Frango <span class="price">R$ 6</span></li>
+            <li>Pizza <span class="price">R$ 6</span></li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>Bebida Inclusa</h2>
+          <ul>
+            <li>1 Copo de Refrigerante <span class="price">Grátis</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer com Pix -->
+    <footer>
+      Pagamento: Dinheiro ou Pix <br />
+      <div class="contact">
+        Chave Pix: <span id="pix-key">122.618.859-11</span>
+        <button class="copy-btn" onclick="copyPix()">Copiar</button>
+        <span id="copy-msg"></span> <br />
+        Alexandro Bender
+      </div>
+      <div class="thank-you">
+        Obrigado por ajudar os jovens da nossa igreja! 🙏
+      </div>
+    </footer>
+
+    <script>
+      function copyPix() {
+        const pix = document.getElementById("pix-key").innerText;
+        navigator.clipboard
+          .writeText(pix)
+          .then(() => {
+            document.getElementById("copy-msg").innerText = "Copiado!";
+            setTimeout(() => {
+              document.getElementById("copy-msg").innerText = "";
+            }, 2000);
+          })
+          .catch((err) => {
+            alert("Erro ao copiar a chave Pix");
+          });
+      }
+    </script>
+  </body>
+</html>
